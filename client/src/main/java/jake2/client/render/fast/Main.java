@@ -744,7 +744,7 @@ public abstract class Main extends Base {
 		if (r_newrefdef.map_view != 0) 
 			MYgluPerspective (r_newrefdef.fov_y, screenaspect, r_newrefdef.map_zoom-100, r_newrefdef.map_zoom+400); 
 		else 
-			MYgluPerspective (r_newrefdef.fov_y, screenaspect, 32.0, r_farclip.value);
+			MYgluPerspective (r_newrefdef.fov_y, screenaspect, 2, r_farclip.value);
 		// CDawg 
 		
 		gl.glCullFace(GL_FRONT); 

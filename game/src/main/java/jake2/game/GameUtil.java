@@ -53,6 +53,10 @@ public class GameUtil {
             gameExports.gameImports.dprintf("edict with classname = null: " + ent.index);
         }
 
+        if (activator == null) {
+            activator = ent;
+        }
+
         // check for a delay
         SubgameEntity t;
         if (ent.delay != 0) {
@@ -108,6 +112,10 @@ public class GameUtil {
                                 .Q_stricmp("func_door_rotating", ent.classname) == 0))
                     continue;
 
+                if (!t.inuse) {
+                    gameExports.gameImports.dprintf("target " + ent.target + " was removed\n");
+                    continue;
+                }
                 if (t == ent) {
                     gameExports.gameImports.dprintf("WARNING: Entity tried to use itself.\n");
                 } else {

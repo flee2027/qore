@@ -1,5 +1,6 @@
 package flee.dh
 
+import flee.dh.adapters.SuperAdapter
 import flee.dh.adapters.SuperAdapter.Companion.registerThink
 import flee.dh.adapters.SuperAdapter.Companion.registerTouch
 import flee.dh.adapters.SuperAdapter.Companion.registerUse
@@ -90,38 +91,41 @@ fun triggerMultiple(self: SubgameEntity, game: GameExportsImpl) {
     game.gameImports.linkentity(self)
 }
 
-private val triggerUseMultiple = registerUse("Use_Multi") { self, _, activator, game ->
-    self.activator = activator
-    multiTrigger(self, game)
-}
-
-private val triggerEnable = registerUse("trigger_enable") { self, _, _, game ->
-    self.solid = Defines.SOLID_TRIGGER
-    self.use = triggerUseMultiple
-    game.gameImports.linkentity(self)
-}
-
-private val triggerTouchMultiple = registerTouch("Touch_Multi") { self, other, _, _, game ->
-    // fixme: looks like these 2 conditions (and therefore spawnflags) are doing the same thing
-    if (other.client != null) {
-        if (self.hasSpawnFlag(NOT_PLAYER))
-            return@registerTouch
-    } else if (other.svflags and Defines.SVF_MONSTER != 0) {
-        if (!self.hasSpawnFlag(MONSTER))
-            return@registerTouch
-    } else
-        return@registerTouch
-
-    if (!Math3D.VectorEquals(self.movedir, Globals.vec3_origin)) {
-        val forward = floatArrayOf(0f, 0f, 0f)
-        Math3D.AngleVectors(other.s.angles, forward, null, null)
-        if (Math3D.DotProduct(forward, self.movedir) < 0)
-            return@registerTouch
+private val triggerUseMultiple =
+    flee.dh.adapters.SuperAdapter.Companion.registerUse("Use_Multi") { self, _, activator, game ->
+        self.activator = activator
+        multiTrigger(self, game)
     }
 
-    self.activator = other
-    multiTrigger(self, game)
-}
+private val triggerEnable =
+    flee.dh.adapters.SuperAdapter.Companion.registerUse("trigger_enable") { self, _, _, game ->
+        self.solid = Defines.SOLID_TRIGGER
+        self.use = triggerUseMultiple
+        game.gameImports.linkentity(self)
+    }
+
+private val triggerTouchMultiple =
+    flee.dh.adapters.SuperAdapter.Companion.registerTouch("Touch_Multi") { self, other, _, _, game ->
+        // fixme: looks like these 2 conditions (and therefore spawnflags) are doing the same thing
+        if (other.client != null) {
+            if (self.hasSpawnFlag(NOT_PLAYER))
+                return@registerTouch
+        } else if (other.svflags and Defines.SVF_MONSTER != 0) {
+            if (!self.hasSpawnFlag(MONSTER))
+                return@registerTouch
+        } else
+            return@registerTouch
+
+        if (!Math3D.VectorEquals(self.movedir, Globals.vec3_origin)) {
+            val forward = floatArrayOf(0f, 0f, 0f)
+            Math3D.AngleVectors(other.s.angles, forward, null, null)
+            if (Math3D.DotProduct(forward, self.movedir) < 0)
+                return@registerTouch
+        }
+
+        self.activator = other
+        multiTrigger(self, game)
+    }
 
 /*
  * The trigger was just activated.
@@ -146,7 +150,7 @@ private fun multiTrigger(self: SubgameEntity, game: GameExportsImpl) {
 }
 
 // the wait time has passed, so set back up for another activation
-private val triggerMultiWait = registerThink("multi_wait") { self, _ ->
+private val triggerMultiWait = SuperAdapter.Companion.registerThink("multi_wait") { self, _ ->
     self.think.nextTime = 0f
     true
 }
@@ -169,35 +173,36 @@ fun triggerCounter(self: SubgameEntity, game: GameExportsImpl) {
     self.use = triggerCounterUse
 }
 
-private val triggerCounterUse = registerUse("trigger_counter_use") { self, other, activator, game ->
-    if (self.count == 0)
-        return@registerUse
+private val triggerCounterUse =
+        SuperAdapter.Companion.registerUse("trigger_counter_use") { self, other, activator, game ->
+        if (self.count == 0)
+            return@registerUse
 
-    self.count--
+        self.count--
 
-    if (self.count != 0) {
+        if (self.count != 0) {
+            if (!self.hasSpawnFlag(NO_MESSAGE)) {
+                game.gameImports.centerprintf(activator, "${self.count} more to go...")
+                game.gameImports.sound(
+                    activator, Defines.CHAN_AUTO, game.gameImports
+                        .soundindex("misc/talk1.wav"), 1f,
+                    Defines.ATTN_NORM.toFloat(), 0f
+                )
+            }
+            return@registerUse
+        }
+
         if (!self.hasSpawnFlag(NO_MESSAGE)) {
-            game.gameImports.centerprintf(activator, "${self.count} more to go...")
+            game.gameImports.centerprintf(activator, "Sequence completed!")
             game.gameImports.sound(
                 activator, Defines.CHAN_AUTO, game.gameImports
                     .soundindex("misc/talk1.wav"), 1f,
                 Defines.ATTN_NORM.toFloat(), 0f
             )
         }
-        return@registerUse
+        self.activator = activator
+        multiTrigger(self, game)
     }
-
-    if (!self.hasSpawnFlag(NO_MESSAGE)) {
-        game.gameImports.centerprintf(activator, "Sequence completed!")
-        game.gameImports.sound(
-            activator, Defines.CHAN_AUTO, game.gameImports
-                .soundindex("misc/talk1.wav"), 1f,
-            Defines.ATTN_NORM.toFloat(), 0f
-        )
-    }
-    self.activator = activator
-    multiTrigger(self, game)
-}
 
 /**
  * QUAKED trigger_relay (.5 .5 .5) (-8 -8 -8) (8 8 8) This fixed size
@@ -207,9 +212,10 @@ fun triggerRelay(self: SubgameEntity, game: GameExportsImpl) {
     self.use = triggerRelayUse
 }
 
-private val triggerRelayUse = registerUse("trigger_relay_use") { self: SubgameEntity, other: SubgameEntity?, activator: SubgameEntity?, game: GameExportsImpl ->
-    GameUtil.G_UseTargets(self, activator, game)
-}
+private val triggerRelayUse =
+    SuperAdapter.Companion.registerUse("trigger_relay_use") { self: SubgameEntity, other: SubgameEntity?, activator: SubgameEntity?, game: GameExportsImpl ->
+        GameUtil.G_UseTargets(self, activator, game)
+    }
 
 /**
  * QUAKED trigger_key (.5 .5 .5) (-8 -8 -8) (8 8 8)
