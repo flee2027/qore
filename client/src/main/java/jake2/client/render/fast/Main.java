@@ -886,7 +886,7 @@ public abstract class Main extends Base {
 		gl.glViewport(0, 0, vid.getWidth(), vid.getHeight());
 		gl.glMatrixMode(GL_PROJECTION);
 		gl.glLoadIdentity();
-		gl.glOrtho(0, vid.getWidth(), vid.getHeight(), 0, -99999, 99999);
+		gl.glOrtho(0, VID.getUIWidth(), VID.getUIHeight(), 0, -99999, 99999);
 		gl.glMatrixMode(GL_MODELVIEW);
 		gl.glLoadIdentity();
 		gl.glDisable(GL_DEPTH_TEST);
@@ -1379,7 +1379,7 @@ public abstract class Main extends Base {
 		gl.glViewport(0, 0, vid.getWidth(), vid.getHeight());
 		gl.glMatrixMode(GL_PROJECTION);
 		gl.glLoadIdentity();
-		gl.glOrtho(0, vid.getWidth(), vid.getHeight(), 0, -99999, 99999);
+		gl.glOrtho(0, VID.getUIWidth(), VID.getUIHeight(), 0, -99999, 99999);
 		gl.glMatrixMode(GL_MODELVIEW);
 		gl.glLoadIdentity();
 		gl.glDisable(GL_DEPTH_TEST);

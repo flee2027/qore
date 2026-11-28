@@ -220,7 +220,7 @@ public final class Console extends Globals {
 	static void CheckResize() {
 
 		// console width in chars
-		int width = (ClientGlobals.viddef.getWidth() * CHAR_SIZE_PX) - 2; // 2 = padding
+		int width = (VID.getUIWidth() / CHAR_SIZE_PX) - 2; // 2 = padding
 		if (width > Defines.MAXCMDLINE)
 			width = Defines.MAXCMDLINE;
 
@@ -462,9 +462,9 @@ public final class Console extends Globals {
 			}
 
 			String chatBuffer = ClientGlobals.chat_buffer;
-			if (ClientGlobals.chat_bufferlen > (ClientGlobals.viddef.getWidth() / CHAR_SIZE_PX) - (skip + 1))
-				// sfranzyshen -start
-				chatBuffer = chatBuffer.substring(ClientGlobals.chat_bufferlen - ((ClientGlobals.viddef.getWidth() / CHAR_SIZE_PX) - (skip + 1)));
+			if (ClientGlobals.chat_bufferlen > (VID.getUIWidth() / CHAR_SIZE_PX) - (skip + 1))
+				chatBuffer = chatBuffer.substring(ClientGlobals.chat_bufferlen
+						- ((VID.getUIWidth() / CHAR_SIZE_PX) - (skip + 1)));
 
 			for (x = 0; x < chatBuffer.length(); x++) {
 				if (ClientGlobals.chat_backedit > 0 && ClientGlobals.chat_backedit == ClientGlobals.chat_buffer.length() - x && ((ClientGlobals.cls.realtime >> 8) & 1) != 0) {
@@ -487,7 +487,7 @@ public final class Console extends Globals {
 
 		if (y != 0) {
 			SCR.AddDirtyPoint(0, 0);
-			SCR.AddDirtyPoint(ClientGlobals.viddef.getWidth() - 1, y);
+			SCR.AddDirtyPoint(VID.getUIWidth() - 1, y);
 		}
 	}
 
@@ -499,8 +499,8 @@ public final class Console extends Globals {
 
 
 
-		int screenWidth = ClientGlobals.viddef.getWidth();
-		int screenHeight = ClientGlobals.viddef.getHeight();
+		int screenWidth = VID.getUIWidth();
+		int screenHeight = VID.getUIHeight();
 		int consoleHeight = (int) (screenHeight * frac);
 		if (consoleHeight <= 0)
 			return;

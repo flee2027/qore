@@ -38,6 +38,9 @@ import java.awt.*;
 import java.util.Collections;
 import java.util.List;
 
+import static org.lwjgl.opengl.Display.getHeight;
+import static org.lwjgl.opengl.Display.getWidth;
+
 /**
  * VID is a video driver.
  * 
@@ -65,6 +68,7 @@ public class VID extends Globals {
 	static cvar_t vid_width;
 	static cvar_t vid_height;
 	static cvar_t vid_fullscreen;
+	static cvar_t vid_ui_scale;
 
 	// Global variables used internally by this module
 	// void *reflib_library;		// Handle to refresh DLL 
@@ -289,6 +293,7 @@ public class VID extends Globals {
 		vid_height = Cvar.getInstance().Get("vid_height", "480", CVAR_ARCHIVE);
 		vid_fullscreen = Cvar.getInstance().Get("vid_fullscreen", "0", CVAR_ARCHIVE);
 		vid_gamma = Cvar.getInstance().Get( "vid_gamma", "1", CVAR_ARCHIVE );
+		vid_ui_scale = Cvar.getInstance().Get("vid_ui_scale", "1", CVAR_ARCHIVE);
 
 		vid_modes[12].width = (int)vid_width.value;
 		vid_modes[12].height = (int)vid_height.value;
@@ -352,6 +357,7 @@ public class VID extends Globals {
 	static Menu.menulist_s s_ref_list = new Menu.menulist_s();
 
 	static Menu.menuslider_s s_tq_slider = new Menu.menuslider_s();
+	static Menu.menuslider_s s_ui_scale = new Menu.menuslider_s();
 	static Menu.menuslider_s s_screensize_slider = new Menu.menuslider_s();
 
 	static Menu.menuslider_s s_brightness_slider = new Menu.menuslider_s();
@@ -369,6 +375,16 @@ public class VID extends Globals {
 	static void DriverCallback( Object unused )
 	{
 		s_current_menu = s_opengl_menu; // s_software_menu;
+	}
+
+	static void UISizeCallback(Object s){
+		Menu.menuslider_s slider = (Menu.menuslider_s) s;
+
+		Cvar.getInstance().SetValue("vid_ui_scale", slider.curvalue);
+
+		s_opengl_menu.x = (int)(VID.getUIWidth() * 0.50f);
+		Menu.Menu_Center(s_opengl_menu);
+		s_opengl_menu.x -= 8;
 	}
 
 	static void ScreenSizeCallback( Object s )
@@ -539,7 +555,7 @@ public class VID extends Globals {
 			}
 		}
 
-		s_opengl_menu.x = (int)(ClientGlobals.viddef.getWidth() * 0.50f);
+		s_opengl_menu.x = (int)(VID.getUIWidth() * 0.50f);
 		s_opengl_menu.nitems = 0;
 		
 		s_ref_list.type = MTYPE_SPINCONTROL;
@@ -558,9 +574,23 @@ public class VID extends Globals {
 		s_mode_list.x = 0;
 		s_mode_list.y = 10;
 
+		s_ui_scale.type 	= MTYPE_SLIDER;
+		s_ui_scale.x 		= 0;
+		s_ui_scale.y		= 20;
+		s_ui_scale.name 	= "ui scale";
+		s_ui_scale.minvalue	= 1;
+		s_ui_scale.maxvalue = 4;
+		s_ui_scale.curvalue = vid_ui_scale.value;
+		s_ui_scale.callback = new Menu.mcallback() {
+			@Override
+			public void execute(Object self) {
+				UISizeCallback(self);
+			}
+		};
+
 		s_screensize_slider.type	= MTYPE_SLIDER;
 		s_screensize_slider.x		= 0;
-		s_screensize_slider.y		= 20;
+		s_screensize_slider.y		= 30;
 		s_screensize_slider.name	= "screen size";
 		s_screensize_slider.minvalue = 3;
 		s_screensize_slider.maxvalue = 12;
@@ -571,7 +601,7 @@ public class VID extends Globals {
 		};
 		s_brightness_slider.type	= MTYPE_SLIDER;
 		s_brightness_slider.x	= 0;
-		s_brightness_slider.y	= 30;
+		s_brightness_slider.y	= 40;
 		s_brightness_slider.name	= "brightness";
 		s_brightness_slider.callback =  new Menu.mcallback() {
 			public void execute(Object self) {
@@ -584,7 +614,7 @@ public class VID extends Globals {
 
 		s_fs_box.type = MTYPE_SPINCONTROL;
 		s_fs_box.x	= 0;
-		s_fs_box.y	= 40;
+		s_fs_box.y	= 50;
 		s_fs_box.name	= "fullscreen";
 		s_fs_box.itemnames = yesno_names;
 		s_fs_box.curvalue = (int)vid_fullscreen.value;
@@ -607,7 +637,7 @@ public class VID extends Globals {
 
 		s_tq_slider.type	= MTYPE_SLIDER;
 		s_tq_slider.x		= 0;
-		s_tq_slider.y		= 60;
+		s_tq_slider.y		= 70;
 		s_tq_slider.name	= "texture quality";
 		s_tq_slider.minvalue = 0;
 		s_tq_slider.maxvalue = 3;
@@ -615,7 +645,7 @@ public class VID extends Globals {
 
 		s_paletted_texture_box.type = MTYPE_SPINCONTROL;
 		s_paletted_texture_box.x	= 0;
-		s_paletted_texture_box.y	= 70;
+		s_paletted_texture_box.y	= 80;
 		s_paletted_texture_box.name	= "8-bit textures";
 		s_paletted_texture_box.itemnames = yesno_names;
 		s_paletted_texture_box.curvalue = (int)gl_ext_palettedtexture.value;
@@ -623,7 +653,7 @@ public class VID extends Globals {
 
 		s_vsync_box.type = MTYPE_SPINCONTROL;
 		s_vsync_box.x	= 0;
-		s_vsync_box.y	= 80;
+		s_vsync_box.y	= 90;
 		s_vsync_box.name	= "sync every frame";
 		s_vsync_box.itemnames = yesno_names;
 		s_vsync_box.curvalue = (int) gl_swapinterval.value;
@@ -631,7 +661,7 @@ public class VID extends Globals {
 		s_defaults_action.type = MTYPE_ACTION;
 		s_defaults_action.name = "reset to default";
 		s_defaults_action.x    = 0;
-		s_defaults_action.y    = 100;
+		s_defaults_action.y    = 110;
 		s_defaults_action.callback = new Menu.mcallback() {
 			public void execute(Object self) {
 				ResetDefaults(self);
@@ -641,7 +671,7 @@ public class VID extends Globals {
 		s_apply_action.type = MTYPE_ACTION;
 		s_apply_action.name = "apply";
 		s_apply_action.x    = 0;
-		s_apply_action.y    = 110;
+		s_apply_action.y    = 120;
 		s_apply_action.callback = new Menu.mcallback() {
 			public void execute(Object self) {
 				ApplyChanges(self);
@@ -650,6 +680,7 @@ public class VID extends Globals {
 
 		Menu.Menu_AddItem( s_opengl_menu, s_ref_list );
 		Menu.Menu_AddItem( s_opengl_menu, s_mode_list );
+		Menu.Menu_AddItem(s_opengl_menu, s_ui_scale);
 		Menu.Menu_AddItem( s_opengl_menu, s_screensize_slider );
 		Menu.Menu_AddItem( s_opengl_menu, s_brightness_slider );
 		Menu.Menu_AddItem( s_opengl_menu, s_fs_box );
@@ -679,7 +710,9 @@ public class VID extends Globals {
 		*/
 		Dimension dim = new Dimension();
 		ClientGlobals.re.DrawGetPicSize( dim, "m_banner_video" );
-		ClientGlobals.re.DrawPic( ClientGlobals.viddef.getWidth() / 2 - dim.width / 2, ClientGlobals.viddef.getHeight() /2 - 110, "m_banner_video" );
+		ClientGlobals.re.DrawPic(
+				VID.getUIWidth() / 2 - dim.width / 2,
+				VID.getUIHeight() / 2 - 110, "m_banner_video");
 
 		/*
 		** move cursor to a reasonable starting position
@@ -727,6 +760,30 @@ public class VID extends Globals {
 		}
 
 		return sound;
+	}
+
+	public static int getUIWidth()  { return (int)(getWidth()  / uiScale()); }
+	public static int getUIHeight() { return (int)(getHeight() / uiScale()); }
+	public static int toUIX(int realX) {
+		int w = getWidth();
+		return w > 0 ? (int)((long) realX * getUIWidth() / w) : realX;
+	}
+	public static int toUIY(int realY) {
+		int h = getHeight();
+		return h > 0 ? (int)((long) realY * getUIHeight() / h) : realY;
+	}
+	public static int toUISizeX(int realSize) {
+		int w = getWidth();
+		return w > 0 ? Math.max(1, (int)((long) realSize * getUIWidth() / w)) : realSize;
+	}
+	public static int toUISizeY(int realSize) {
+		int h = getHeight();
+		return h > 0 ? Math.max(1, (int)((long) realSize * getUIHeight() / h)) : realSize;
+	}
+	private static float uiScale() {
+		if (vid_ui_scale == null)
+			return 1f;
+		return Math.max(vid_ui_scale.value, 0.5f);
 	}
 
 }

@@ -215,8 +215,8 @@ public final class Menu extends Key {
         Dimension dim = new Dimension();
         ClientGlobals.re.DrawGetPicSize(dim, name);
 
-        ClientGlobals.re.DrawPic(ClientGlobals.viddef.getWidth() / 2 - dim.width / 2,
-                ClientGlobals.viddef.getHeight() / 2 - 110, name);
+        ClientGlobals.re.DrawPic(VID.getUIWidth() / 2 - dim.width / 2,
+                VID.getUIHeight() / 2 - 110, name);
     }
 
     private static void PushMenu(Command draw, keyfunc_t key) { //, String(*key)
@@ -367,8 +367,8 @@ public final class Menu extends Key {
      * and will be centered on higher res screens. ================
      */
     private static void DrawCharacter(int cx, int cy, int num) {
-        ClientGlobals.re.DrawChar(cx + ((ClientGlobals.viddef.getWidth() - 320) / 2),
-                cy + ((ClientGlobals.viddef.getHeight() - 240) / 2), num);
+        ClientGlobals.re.DrawChar(cx + ((VID.getUIWidth() - 320) / 2),
+                cy + ((VID.getUIHeight() - 240) / 2), num);
     }
 
     public static void Print(int cx, int cy, String str) {
@@ -475,8 +475,8 @@ public final class Menu extends Key {
             totalheight += (h + 12);
         }
 
-        ystart = (ClientGlobals.viddef.getHeight() / 2 - 110);
-        xoffset = (ClientGlobals.viddef.getWidth() - widest + 70) / 2;
+        ystart = (VID.getUIHeight() / 2 - 110);
+        xoffset = (VID.getUIWidth() - widest + 70) / 2;
 
         for (i = 0; i < names.length; i++) {
             if (i != m_main_cursor)
@@ -602,7 +602,7 @@ public final class Menu extends Key {
     }
 
     private static void Multiplayer_MenuInit() {
-        s_multiplayer_menu.x = (int) (ClientGlobals.viddef.getWidth() * 0.50f - 64);
+        s_multiplayer_menu.x = (int) (VID.getUIWidth() * 0.50f - 64);
         s_multiplayer_menu.nitems = 0;
 
         s_join_network_server_action.type = MTYPE_ACTION;
@@ -820,7 +820,7 @@ public final class Menu extends Key {
         int y = 0;
         int i = 0;
 
-        s_keys_menu.x = (int) (ClientGlobals.viddef.getWidth() * 0.50);
+        s_keys_menu.x = (int) (VID.getUIWidth() * 0.50);
         s_keys_menu.nitems = 0;
         s_keys_menu.cursordraw = new mcallback() {
             public void execute(Object o) {
@@ -1430,8 +1430,8 @@ public final class Menu extends Key {
         /*
          * * configure controls menu and menu items
          */
-        s_options_menu.x = ClientGlobals.viddef.getWidth() / 2;
-        s_options_menu.y = ClientGlobals.viddef.getHeight() / 2 - 58;
+        s_options_menu.x = VID.getUIWidth() / 2;
+        s_options_menu.y = VID.getUIHeight() / 2 - 58;
         s_options_menu.nitems = 0;
 
         s_options_sfxvolume_slider.type = MTYPE_SLIDER;
@@ -1804,8 +1804,8 @@ public final class Menu extends Key {
         /*
          * * draw the credits
          */
-        for (i = 0, y = (int) (ClientGlobals.viddef.getHeight() - ((cls.realtime - credits_start_time) / 40.0F)); credits[i] != null
-                && y < ClientGlobals.viddef.getHeight(); y += (Console.CHAR_SIZE_PX + 2), i++) {
+        for (i = 0, y = (int) (VID.getUIHeight() - ((cls.realtime - credits_start_time) / 40.0F)); credits[i] != null
+                && y < VID.getUIHeight(); y += (Console.CHAR_SIZE_PX + 2), i++) {
             int j, stringoffset = 0;
             boolean bold = false;
 
@@ -1822,7 +1822,7 @@ public final class Menu extends Key {
 
             for (j = 0; j + stringoffset < credits[i].length(); j++) {
 
-                int x = (ClientGlobals.viddef.getWidth() - credits[i].length() * Console.CHAR_SIZE_PX - stringoffset * Console.CHAR_SIZE_PX)
+                int x = (VID.getUIWidth() - credits[i].length() * Console.CHAR_SIZE_PX - stringoffset * Console.CHAR_SIZE_PX)
                         / 2 + (j + stringoffset) * Console.CHAR_SIZE_PX;
 
                 if (bold)
@@ -1967,7 +1967,7 @@ public final class Menu extends Key {
 
     private static void Game_MenuInit() {
 
-        s_game_menu.x = (int) (ClientGlobals.viddef.getWidth() * 0.50);
+        s_game_menu.x = (int) (VID.getUIWidth() * 0.50);
         s_game_menu.nitems = 0;
 
         s_easy_game_action.type = MTYPE_ACTION;
@@ -2150,8 +2150,8 @@ public final class Menu extends Key {
     private static void LoadGame_MenuInit() {
         int i;
 
-        s_loadgame_menu.x = ClientGlobals.viddef.getWidth() / 2 - 120;
-        s_loadgame_menu.y = ClientGlobals.viddef.getHeight() / 2 - 58;
+        s_loadgame_menu.x = VID.getUIWidth() / 2 - 120;
+        s_loadgame_menu.y = VID.getUIHeight() / 2 - 58;
         s_loadgame_menu.nitems = 0;
 
         Create_Savestrings();
@@ -2233,8 +2233,8 @@ public final class Menu extends Key {
     private static void SaveGame_MenuInit() {
         int i;
 
-        s_savegame_menu.x = ClientGlobals.viddef.getWidth() / 2 - 120;
-        s_savegame_menu.y = ClientGlobals.viddef.getHeight() / 2 - 58;
+        s_savegame_menu.x = VID.getUIWidth() / 2 - 120;
+        s_savegame_menu.y = VID.getUIHeight() / 2 - 58;
         s_savegame_menu.nitems = 0;
 
         Create_Savestrings();
@@ -2387,7 +2387,7 @@ public final class Menu extends Key {
     private static void JoinServer_MenuInit() {
         int i;
 
-        s_joinserver_menu.x = (int) (ClientGlobals.viddef.getWidth() * 0.50 - 120);
+        s_joinserver_menu.x = (int) (VID.getUIWidth() * 0.50 - 120);
         s_joinserver_menu.nitems = 0;
 
         s_joinserver_address_book_action.type = MTYPE_ACTION;
@@ -2673,7 +2673,7 @@ public final class Menu extends Key {
         /*
          * * initialize the menu stuff
          */
-        s_startserver_menu.x = (int) (ClientGlobals.viddef.getWidth() * 0.50);
+        s_startserver_menu.x = (int) (VID.getUIWidth() * 0.50);
         s_startserver_menu.nitems = 0;
 
         s_startmap_list.type = MTYPE_SPINCONTROL;
@@ -2992,7 +2992,7 @@ public final class Menu extends Key {
         int dmflags = (int) Cvar.getInstance().VariableValue("dmflags");
         int y = 0;
 
-        s_dmoptions_menu.x = (int) (ClientGlobals.viddef.getWidth() * 0.50);
+        s_dmoptions_menu.x = (int) (VID.getUIWidth() * 0.50);
         s_dmoptions_menu.nitems = 0;
 
         s_falls_box.type = MTYPE_SPINCONTROL;
@@ -3336,7 +3336,7 @@ public final class Menu extends Key {
 
         int y = 0;
 
-        s_downloadoptions_menu.x = (int) (ClientGlobals.viddef.getWidth() * 0.50);
+        s_downloadoptions_menu.x = (int) (VID.getUIWidth() * 0.50);
         s_downloadoptions_menu.nitems = 0;
 
         s_download_title.type = MTYPE_SEPARATOR;
@@ -3453,8 +3453,8 @@ public final class Menu extends Key {
     }
 
     private static void AddressBook_MenuInit() {
-        s_addressbook_menu.x = ClientGlobals.viddef.getWidth() / 2 - 142;
-        s_addressbook_menu.y = ClientGlobals.viddef.getHeight() / 2 - 58;
+        s_addressbook_menu.x = VID.getUIWidth() / 2 - 142;
+        s_addressbook_menu.y = VID.getUIHeight() / 2 - 58;
         s_addressbook_menu.nitems = 0;
 
         for (int i = 0; i < NUM_ADDRESSBOOK_ENTRIES; i++) {
@@ -3827,8 +3827,8 @@ public final class Menu extends Key {
             }
         }
 
-        s_player_config_menu.x = ClientGlobals.viddef.getWidth() / 2 - 95;
-        s_player_config_menu.y = ClientGlobals.viddef.getHeight() / 2 - 97;
+        s_player_config_menu.x = VID.getUIWidth() / 2 - 95;
+        s_player_config_menu.y = VID.getUIHeight() / 2 - 97;
         s_player_config_menu.nitems = 0;
 
         s_player_name_field.type = MTYPE_FIELD;
@@ -3952,8 +3952,8 @@ public final class Menu extends Key {
 
         //memset(refdef, 0, sizeof(refdef));
 
-        refdef.x = ClientGlobals.viddef.getWidth() / 2;
-        refdef.y = ClientGlobals.viddef.getHeight() / 2 - 72;
+        refdef.x = VID.getUIWidth() / 2;
+        refdef.y = VID.getUIHeight() / 2 - 72;
         refdef.width = 144;
         refdef.height = 168;
         refdef.fov_x = 40;
@@ -3998,8 +3998,8 @@ public final class Menu extends Key {
             Menu_Draw(s_player_config_menu);
 
             DrawTextBox(
-                    (int) ((refdef.x) * (320.0F / ClientGlobals.viddef.getWidth()) - 8),
-                    (int) ((ClientGlobals.viddef.getHeight() / 2) * (240.0F / ClientGlobals.viddef.getHeight()) - 77),
+                    (int) ((refdef.x) * (320.0F / VID.getUIWidth()) - 8),
+                    (int) ((VID.getUIHeight() / 2) * (240.0F / VID.getUIHeight()) - 77),
                     refdef.width / 8, refdef.height / 8);
             refdef.height += 4;
 
@@ -4093,7 +4093,7 @@ public final class Menu extends Key {
         ClientGlobals.re.DrawGetPicSize(d, "quit");
         w = d.width;
         h = d.height;
-        ClientGlobals.re.DrawPic((ClientGlobals.viddef.getWidth() - w) / 2, (ClientGlobals.viddef.getHeight() - h) / 2, "quit");
+        ClientGlobals.re.DrawPic((VID.getUIWidth() - w) / 2, (VID.getUIHeight() - h) / 2, "quit");
     }
 
     private static void Menu_Quit_f() {
@@ -4149,7 +4149,7 @@ public final class Menu extends Key {
 
         // dim everything behind it down
         if (ClientGlobals.cl.cinematictime > 0)
-            ClientGlobals.re.DrawFill(0, 0, ClientGlobals.viddef.getWidth(), ClientGlobals.viddef.getHeight(), 0);
+            ClientGlobals.re.DrawFill(0, 0, VID.getUIWidth(), VID.getUIHeight(), 0);
         else
             ClientGlobals.re.DrawFadeScreen();
 
@@ -4165,22 +4165,29 @@ public final class Menu extends Key {
     }
 
     static void UpdateMouse() {
-        long now = System.currentTimeMillis();
-        if (lastHoverSoundTime >= 50){
-            lastHoverSoundTime = 50;
-        }
         if (cls.key_dest != key_menu) {
             prevMouseDown = false;
             return;
         }
 
-        int mx = Mouse.getX();
-        int my = ClientGlobals.viddef.getHeight() - Mouse.getY();
+        int realW = ClientGlobals.viddef.getWidth();
+        int realH = ClientGlobals.viddef.getHeight();
+        if (realW <= 0 || realH <= 0) {
+            prevMouseDown = Mouse.isButtonDown(0);
+            return;
+        }
+
+        float scaleX = (float) VID.getUIWidth()  / realW;
+        float scaleY = (float) VID.getUIHeight() / realH;
+
+        int mx = (int)(Mouse.getX() * scaleX);
+        int my = (int)((realH - Mouse.getY()) * scaleY);
+
+        long now = System.currentTimeMillis();
 
         if (m_isMainMenu) {
             for (int i = 0; i < MAIN_ITEMS; i++) {
                 int itemY = m_main_ystart + i * 40;
-
                 if (mx >= m_main_xoffset - 40 && mx <= m_main_xoffset + m_main_widths[i] + 40
                         && my >= itemY - 4 && my <= itemY + 30) {
                     if (m_main_cursor != i) {
@@ -4193,19 +4200,17 @@ public final class Menu extends Key {
                     break;
                 }
             }
-        }
-        else if (m_currentMenu != null) {
+        } else if (m_currentMenu != null) {
             menuframework_s menu = m_currentMenu;
             for (int i = 0; i < menu.nitems; i++) {
                 menucommon_s item = menu.items[i];
-
                 if (item.type == MTYPE_SEPARATOR)
                     continue;
 
                 int drawX = menu.x + item.x + LCOLUMN_OFFSET;
                 int drawY = menu.y + item.y;
 
-                if (my >= drawY - 2 && my <= drawY + 10
+                if (my >= drawY - 2 && my <= drawY + Console.CHAR_SIZE_PX + 2
                         && mx >= drawX - 150 && mx <= drawX + 200) {
                     if (menu.cursor != i) {
                         menu.cursor = i;
@@ -4218,7 +4223,6 @@ public final class Menu extends Key {
                 }
             }
         }
-
 
         boolean down = Mouse.isButtonDown(0);
         if (down && !prevMouseDown) {
@@ -4511,7 +4515,7 @@ public final class Menu extends Key {
         int height = menu.items[menu.nitems - 1].y;
         height += Console.CHAR_SIZE_PX * 2; // todo: proper scaling
 
-        menu.y = (ClientGlobals.viddef.getHeight() - height) / 2;
+        menu.y = (VID.getUIHeight() - height) / 2;
     }
 
     static void Menu_Draw(menuframework_s menu) {
@@ -4578,14 +4582,14 @@ public final class Menu extends Key {
         int charSize = Console.CHAR_SIZE_PX;
         if (string != null) {
             int l = string.length();
-            int maxrow = ClientGlobals.viddef.getHeight() / charSize;
-            int maxcol = ClientGlobals.viddef.getWidth() / charSize;
+            int maxrow = VID.getUIHeight() / charSize;
+            int maxcol = VID.getUIWidth() / charSize;
             int col = maxcol / 2 - l / 2;
 
-            ClientGlobals.re.DrawFill(0, ClientGlobals.viddef.getHeight() - charSize, ClientGlobals.viddef.getWidth(), charSize, 4);
-            Menu_DrawString(col * charSize, ClientGlobals.viddef.getHeight() - charSize, string);
+            ClientGlobals.re.DrawFill(0, VID.getUIHeight() - charSize, VID.getUIWidth(), charSize, 4);
+            Menu_DrawString(col * charSize, VID.getUIHeight() - charSize, string);
         } else {
-            ClientGlobals.re.DrawFill(0, ClientGlobals.viddef.getHeight() - charSize, ClientGlobals.viddef.getWidth(), charSize, 0);
+            ClientGlobals.re.DrawFill(0, VID.getUIHeight() - charSize, VID.getUIWidth(), charSize, 0);
         }
     }
 

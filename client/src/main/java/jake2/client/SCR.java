@@ -190,12 +190,9 @@ public final class SCR extends Globals {
 
         // draw the graph
 
-        w = ClientGlobals.scr_vrect.width;
-
-        x = ClientGlobals.scr_vrect.x;
-        y = ClientGlobals.scr_vrect.y + ClientGlobals.scr_vrect.height;
-        ClientGlobals.re.DrawFill(x, (int) (y - scr_graphheight.value), w,
-                (int) scr_graphheight.value, 8);
+        w = VID.toUISizeX(ClientGlobals.scr_vrect.width);
+        x = VID.toUIX(ClientGlobals.scr_vrect.x);
+        y = VID.toUIY(ClientGlobals.scr_vrect.y + ClientGlobals.scr_vrect.height);
 
         for (a = 0; a < w; a++) {
             i = (current - 1 - a + 1024) & 1023;
@@ -311,7 +308,7 @@ public final class SCR extends Globals {
         start = 0;
 
         if (scr_center_lines <= 4)
-            y = (int) (ClientGlobals.viddef.getHeight() * 0.35);
+            y = (int) (VID.getUIHeight() * 0.35);
         else
             y = 48;
 
@@ -321,7 +318,7 @@ public final class SCR extends Globals {
                 if (start + l == cs.length() - 1
                         || cs.charAt(start + l) == '\n')
                     break;
-            x = (ClientGlobals.viddef.getWidth() - l * Console.CHAR_SIZE_PX) / 2;
+            x = (VID.getUIWidth() - l * Console.CHAR_SIZE_PX) / 2;
             SCR.AddDirtyPoint(x, y);
             for (j = 0; j < l; j++, x += Console.CHAR_SIZE_PX) {
                 ClientGlobals.re.DrawChar(x, y, cs.charAt(start + j));
@@ -472,7 +469,10 @@ public final class SCR extends Globals {
         if (cls.netchan.outgoing_sequence - cls.netchan.incoming_acknowledged < CMD_BACKUP - 1)
             return;
 
-        ClientGlobals.re.DrawPic(ClientGlobals.scr_vrect.x + 64, ClientGlobals.scr_vrect.y, "net");
+        ClientGlobals.re.DrawPic(
+                VID.toUIX(ClientGlobals.scr_vrect.x) + 64,
+                VID.toUIY(ClientGlobals.scr_vrect.y),
+                "net");
     }
 
     /*
@@ -488,8 +488,9 @@ public final class SCR extends Globals {
             return;
 
         ClientGlobals.re.DrawGetPicSize(dim, "pause");
-        ClientGlobals.re.DrawPic((ClientGlobals.viddef.getWidth() - dim.width) / 2, ClientGlobals.viddef.getHeight() / 2 + 8,
-                "pause");
+        ClientGlobals.re.DrawPic(
+                (VID.getUIWidth() - dim.width) / 2,
+                VID.getUIHeight() / 2 + 8, "pause");
     }
 
     /*
@@ -503,8 +504,9 @@ public final class SCR extends Globals {
 
         scr_draw_loading = 0;
         ClientGlobals.re.DrawGetPicSize(dim, "loading");
-        ClientGlobals.re.DrawPic((ClientGlobals.viddef.getWidth() - dim.width) / 2,
-                (ClientGlobals.viddef.getHeight() - dim.height) / 2, "loading");
+        ClientGlobals.re.DrawPic(
+                (VID.getUIWidth() - dim.width) / 2,
+                (VID.getUIHeight() - dim.height) / 2, "loading");
     }
 
     // =============================================================================
@@ -550,8 +552,8 @@ public final class SCR extends Globals {
         if (cls.state != ca_active || !ClientGlobals.cl.refresh_prepped) { // connected, but
                                                              // can't render
             Console.DrawConsole(0.5f);
-            ClientGlobals.re.DrawFill(0, ClientGlobals.viddef.getHeight() / 2, ClientGlobals.viddef.getWidth(), ClientGlobals.viddef.getHeight() / 2,
-                    0);
+            ClientGlobals.re.DrawFill(0, VID.getUIHeight() / 2,
+                    VID.getUIWidth(), VID.getUIHeight() / 2, 0);
             return;
         }
 
@@ -645,7 +647,7 @@ public final class SCR extends Globals {
 
     static void DirtyScreen() {
         AddDirtyPoint(0, 0);
-        AddDirtyPoint(ClientGlobals.viddef.getWidth() - 1, ClientGlobals.viddef.getHeight() - 1);
+        AddDirtyPoint(VID.getUIWidth() - 1, VID.getUIHeight() - 1);
     }
 
     /*
@@ -695,17 +697,17 @@ public final class SCR extends Globals {
         scr_dirty.y2 = -9999;
 
         // don't bother with anything convered by the console)
-        top = (int) (scr_con_current * ClientGlobals.viddef.getHeight());
+        top = (int) (scr_con_current * VID.getUIHeight());
         if (top >= clear.y1)
             clear.y1 = top;
 
         if (clear.y2 <= clear.y1)
             return; // nothing disturbed
 
-        top = ClientGlobals.scr_vrect.y;
-        bottom = top + ClientGlobals.scr_vrect.height - 1;
-        left = ClientGlobals.scr_vrect.x;
-        right = left + ClientGlobals.scr_vrect.width - 1;
+        top    = VID.toUIY(ClientGlobals.scr_vrect.y);
+        bottom = VID.toUIY(ClientGlobals.scr_vrect.y + ClientGlobals.scr_vrect.height) - 1;
+        left   = VID.toUIX(ClientGlobals.scr_vrect.x);
+        right  = VID.toUIX(ClientGlobals.scr_vrect.x + ClientGlobals.scr_vrect.width) - 1;
 
         if (clear.y1 < top) { // clear above view screen
             i = clear.y2 < top - 1 ? clear.y2 : top - 1;
@@ -939,12 +941,12 @@ public final class SCR extends Globals {
             }
             if (parser.tokenEquals("xr")) {
                 parser.next();
-                x = ClientGlobals.viddef.getWidth() + parser.tokenAsInt();
+                x = VID.getUIWidth() + parser.tokenAsInt();
                 continue;
             }
             if (parser.tokenEquals("xv")) {
                 parser.next();
-                x = ClientGlobals.viddef.getWidth() / 2 - 160 + parser.tokenAsInt();
+                x = VID.getUIWidth() / 2 - 160 + parser.tokenAsInt();
                 continue;
             }
 
@@ -955,12 +957,12 @@ public final class SCR extends Globals {
             }
             if (parser.tokenEquals("yb")) {
                 parser.next();
-                y = ClientGlobals.viddef.getHeight() + parser.tokenAsInt();
+                y = VID.getUIHeight() + parser.tokenAsInt();
                 continue;
             }
             if (parser.tokenEquals("yv")) {
                 parser.next();
-                y = ClientGlobals.viddef.getHeight() / 2 - 120 + parser.tokenAsInt();
+                y = VID.getUIHeight() / 2 - 120 + parser.tokenAsInt();
                 continue;
             }
 
@@ -981,9 +983,9 @@ public final class SCR extends Globals {
                 int score, ping, time;
 
                 parser.next();
-                x = ClientGlobals.viddef.getWidth() / 2 - 160 + parser.tokenAsInt();
+                x = VID.getUIWidth() / 2 - 160 + parser.tokenAsInt();
                 parser.next();
-                y = ClientGlobals.viddef.getHeight() / 2 - 120 + parser.tokenAsInt();
+                y = VID.getUIHeight() / 2 - 120 + parser.tokenAsInt();
                 AddDirtyPoint(x, y);
                 AddDirtyPoint(x + 159, y + 31);
 
@@ -1251,8 +1253,9 @@ public final class SCR extends Globals {
                 ClientGlobals.re.CinematicSetPalette(null);
                 scr_draw_loading = 0; // false
                 ClientGlobals.re.DrawGetPicSize(dim, "loading");
-                ClientGlobals.re.DrawPic((ClientGlobals.viddef.getWidth() - dim.width) / 2,
-                        (ClientGlobals.viddef.getHeight() - dim.height) / 2, "loading");
+                ClientGlobals.re.DrawPic(
+                        (VID.getUIWidth() - dim.width) / 2,
+                        (VID.getUIHeight() - dim.height) / 2, "loading");
             }
             // if a cinematic is supposed to be running, handle menus
             // and console specially
@@ -1329,12 +1332,17 @@ public final class SCR extends Globals {
             ClientGlobals.crosshair.modified = false;
             SCR.TouchPics();
         }
-
         if (crosshair_pic.length() == 0)
             return;
 
-        ClientGlobals.re.DrawPic(ClientGlobals.scr_vrect.x + ((ClientGlobals.scr_vrect.width - crosshair_width) >> 1),
-                ClientGlobals.scr_vrect.y + ((ClientGlobals.scr_vrect.height - crosshair_height) >> 1),
+        int vx = VID.toUIX(ClientGlobals.scr_vrect.x);
+        int vy = VID.toUIY(ClientGlobals.scr_vrect.y);
+        int vw = VID.toUISizeX(ClientGlobals.scr_vrect.width);
+        int vh = VID.toUISizeY(ClientGlobals.scr_vrect.height);
+
+        ClientGlobals.re.DrawPic(
+                vx + ((vw - crosshair_width)  >> 1),
+                vy + ((vh - crosshair_height) >> 1),
                 crosshair_pic);
     }
 
@@ -1380,7 +1388,7 @@ public final class SCR extends Globals {
                 lasttime = cls.realtime;
             }
             int x = Console.CHAR_SIZE_PX * fpsvalue.length() - 2;
-            int y = viddef.getHeight() - Console.CHAR_SIZE_PX - 8;
+            int y = VID.getUIHeight() - Console.CHAR_SIZE_PX - 8;
             for (int i = 0; i < fpsvalue.length(); i++) {
                 ClientGlobals.re.DrawChar(x, y, fpsvalue.charAt(i));
                 x += Console.CHAR_SIZE_PX;
@@ -1485,7 +1493,9 @@ public final class SCR extends Globals {
 
         int text_width = text.length() * Console.CHAR_SIZE_PX;
 
-        Console.DrawString(ClientGlobals.viddef.getWidth() - text_width - 8, ClientGlobals.viddef.getHeight() - Console.CHAR_SIZE_PX - 8, text);
+        Console.DrawString(
+                VID.getUIWidth() - text_width - 8,
+                VID.getUIHeight() - Console.CHAR_SIZE_PX - 8, text);
     }
     
     /*
@@ -1933,8 +1943,10 @@ public final class SCR extends Globals {
         
         if (cin.pic == null)
             return true;
-        
-        ClientGlobals.re.DrawStretchRaw(0, 0, ClientGlobals.viddef.getWidth(), ClientGlobals.viddef.getHeight(), cin.width, cin.height, cin.pic);
+
+        ClientGlobals.re.DrawStretchRaw(0, 0,
+                VID.getUIWidth(), VID.getUIHeight(),
+                cin.width, cin.height, cin.pic);
         
         return true;
     }
