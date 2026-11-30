@@ -902,9 +902,8 @@ public class CL_tent {
                     CL_fx.BubbleTrail(m.position, m.destination);
                     break;
                 case TE_RAILTRAIL:
-                    CL_fx.RailTrail(m.position, m.destination);
-                    ParticleEffects.railTrail(m.position);
-                    ParticleEffects.railTrail(m.destination);
+                    CL_fx.RailTrail(m.position,m.destination);
+                    ParticleEffects.spawnRailTrail(m.position,m.destination);
                     S.StartSound(m.destination, 0, 0, cl_sfx_railg, 1, Defines.ATTN_NORM, 0);
                     break;
                 case TE_BLUEHYPERBLASTER:

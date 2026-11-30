@@ -781,9 +781,9 @@ public class Defines {
 
 	// R E N D E R E R 
 	////////////////////
-	public static final int MAX_DLIGHTS = 32;
-	public static final int MAX_ENTITIES = 1024;
-	public static final int MAX_PARTICLES = 4096;
+	public static final int MAX_DLIGHTS = 64;
+	public static final int MAX_ENTITIES = 2048;
+	public static final int MAX_PARTICLES = 8192;
 
 	// gl_model.h
 	public static final int SURF_PLANEBACK = 2;

@@ -1,12 +1,16 @@
 package jake2.client.particles;
 
 import jake2.client.ParticleSystem;
+import jake2.client.cparticle_t;
 import jake2.qcommon.util.Lib;
 import jake2.qcommon.util.Math3D;
 
 import java.util.List;
 
 public final class ParticleEffects {
+
+    private static final float[] move = {0, 0, 0};
+    private static final float[] vec = {0, 0, 0};
 
     private ParticleEffects() {}
 
@@ -63,6 +67,64 @@ public final class ParticleEffects {
 
             ParticleSystem.spawnBillboard(px,py,pz,0f,0f,0f,lifespan,packedColor, 8.0f, texId);
         }
+    }
+
+    public static void spawnRailTrail(float[] start, float[] end){
+        byte clr = 0x74;
+
+        float dx = end[0] - start[0];
+        float dy = end[1] - start[1];
+        float dz = end[2] - start[2];
+        float len = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+        float nx = dx / len;
+        float ny = dy / len;
+        float nz = dz / len;
+
+        float ux = 0, uy = 0, uz = 1;
+        if (Math.abs(nz) > 0.9f) { ux = 1; uy = 0; uz = 0; }
+
+        float rx = ny*uz - nz*uy;
+        float ry = nz*ux - nx*uz;
+        float rz = nx*uy - ny*ux;
+        float rLen = (float) Math.sqrt(rx*rx + ry*ry + rz*rz);
+        rx /= rLen; ry /= rLen; rz /= rLen;
+
+        ux = ny*rz - nz*ry;
+        uy = nz*rx - nx*rz;
+        uz = nx*ry - ny*rx;
+
+        for (int i = 0; i < len; i++) {
+            float d = i * 0.1f;
+            float c = (float) Math.cos(d);
+            float s = (float) Math.sin(d);
+
+            float dirX = rx*c + ux*s;
+            float dirY = ry*c + uy*s;
+            float dirZ = rz*c + uz*s;
+
+            float px = start[0] + nx*i + dirX*3;
+            float py = start[1] + ny*i + dirY*3;
+            float pz = start[2] + nz*i + dirZ*3;
+
+            ParticleSystem.spawn(px, py, pz,
+                    dirX*6, dirY*6, dirZ*6,
+                    0.3f, clr + (Lib.rand() & 7), 2.0f);
+        }
+
+        float step = 0.75f;
+        for (float t = 0; t < len; t += step) {
+            float px = start[0] + nx*t + (float)(Math.random()*6 - 3);
+            float py = start[1] + ny*t + (float)(Math.random()*6 - 3);
+            float pz = start[2] + nz*t + (float)(Math.random()*6 - 3);
+
+            ParticleSystem.spawn(px, py, pz,
+                    (float)(Math.random()*6 - 3),
+                    (float)(Math.random()*6 - 3),
+                    (float)(Math.random()*6 - 3),
+                    0.5f, 0x0 + Lib.rand() & 15, 1.5f);
+        }
+
     }
 
     // ===== Named effects =====
