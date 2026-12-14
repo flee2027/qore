@@ -25,6 +25,7 @@
  */
 package jake2.client;
 
+import jake2.client.sanji.Sanji;
 import jake2.client.sound.S;
 import jake2.qcommon.*;
 import jake2.qcommon.exec.*;
@@ -1496,6 +1497,7 @@ public final class CL {
         ParticleSystem.update(ClientGlobals.cls.frametime);
 
         SCR.UpdateScreen();
+        Sanji.update();
 
         // update audio
         S.Update(ClientGlobals.cl.refdef.vieworg, ClientGlobals.cl.v_forward,
@@ -1579,11 +1581,14 @@ public final class CL {
         Cmd.AddCommand("cl_drop", args -> CL.Drop());
         Cmd.AddCommand("cl_shutdown", args -> CL.Shutdown());
 
+        Sanji.init();
+
         Menu.Init();
 
         SCR.Init();
         //Globals.cls.disable_screen = 1.0f; // don't draw yet
         ParticleSystem.Init();
+
 
         CDAudio.Init();
         InitLocal();

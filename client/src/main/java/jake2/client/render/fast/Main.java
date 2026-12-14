@@ -27,6 +27,8 @@ package jake2.client.render.fast;
 
 import jake2.client.*;
 import jake2.client.render.*;
+import jake2.client.sanji.Sanji;
+import jake2.client.sanji.SanjiRender;
 import jake2.qcommon.Com;
 import jake2.qcommon.Defines;
 import jake2.qcommon.cplane_t;

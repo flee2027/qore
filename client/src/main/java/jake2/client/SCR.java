@@ -25,6 +25,8 @@
 package jake2.client;
 
 import jake2.client.particles.ParticleEffects;
+import jake2.client.sanji.Sanji;
+import jake2.client.sanji.SanjiRender;
 import jake2.client.sound.S;
 import jake2.qcommon.Com;
 import jake2.qcommon.Defines;
@@ -1315,6 +1317,7 @@ public final class SCR extends Globals {
                 Menu.UpdateMouse();
                 Menu.Draw();
                 DrawLoading();
+                SanjiRender.render(ClientGlobals.cl.time, Sanji.getNodes());
             }
         }
 
