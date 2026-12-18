@@ -1,7 +1,7 @@
 package jake2.client.sanji;
 
 import jake2.client.ClientGlobals;
-import jake2.client.sanji.nodes.Parent;
+import jake2.client.sanji.nodes.node.Parent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +10,6 @@ public class Sanji {
     private static List<Parent> nodes;
 
     public static void init(){
-        nodes.clear();
         nodes = new ArrayList<>();
     }
 

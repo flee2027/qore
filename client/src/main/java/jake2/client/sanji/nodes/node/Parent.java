@@ -1,4 +1,4 @@
-package jake2.client.sanji.nodes;
+package jake2.client.sanji.nodes.node;
 
 import jake2.client.sanji.Sanji;
 
@@ -27,9 +27,24 @@ public class Parent {
         }
     }
 
+    public Parent(ParentBuilder builder){
+        Sanji.append(this);
+        this.name = builder.name;
+        this.type = "parent";
+        this.text = builder.text;
+        this.pos = builder.pos != null ? Arrays.copyOf(builder.pos, 2) : new int[2];
+        this.children = new ArrayList<>();
+        if (builder.children != null && !builder.children.isEmpty()){
+            for (Node child : builder.children) {
+                append(child);
+            }
+        }
+    }
+
     public void append(Node node){
         if (node.parent == null){
             node.parent = this;
+            node.setPos(node.pos);
         }
         children.add(node);
     }

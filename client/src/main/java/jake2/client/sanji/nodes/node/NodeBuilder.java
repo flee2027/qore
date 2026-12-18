@@ -1,4 +1,4 @@
-package jake2.client.sanji.nodes;
+package jake2.client.sanji.nodes.node;
 
 import java.util.List;
 

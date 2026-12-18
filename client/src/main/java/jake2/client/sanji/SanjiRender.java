@@ -1,6 +1,6 @@
 package jake2.client.sanji;
 
-import jake2.client.sanji.nodes.Parent;
+import jake2.client.sanji.nodes.node.Parent;
 
 import java.util.List;
 

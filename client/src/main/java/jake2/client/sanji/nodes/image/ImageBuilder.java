@@ -1,4 +1,6 @@
-package jake2.client.sanji.nodes;
+package jake2.client.sanji.nodes.image;
+
+import jake2.client.sanji.nodes.node.Node;
 
 import java.util.List;
 
@@ -42,7 +44,7 @@ public class ImageBuilder {
         return this;
     }
 
-    public Node build(){
+    public Image build(){
        return new Image(this);
     }
 

@@ -25,9 +25,6 @@
  */
 package jake2.client;
 
-import jake2.client.sanji.nodes.Node;
-import jake2.client.sanji.nodes.NodeBuilder;
-import jake2.client.sanji.nodes.Parent;
 import jake2.client.sound.S;
 import jake2.qcommon.Com;
 import jake2.qcommon.Globals;
