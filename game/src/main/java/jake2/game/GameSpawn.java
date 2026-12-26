@@ -24,6 +24,8 @@ package jake2.game;
 
 import jake2.game.adapters.EntThinkAdapter;
 import jake2.game.character.GameCharacterKt;
+import jake2.game.core.EntityRegistry;
+import jake2.game.entities.info.InfoNull;
 import jake2.game.func.*;
 import jake2.game.items.GameItem;
 import jake2.game.items.GameItems;
@@ -270,6 +272,7 @@ public class GameSpawn {
         spawns.put("info_player_start", InfoEntitiesKt::infoPlayerStart);
         spawns.put("info_player_deathmatch", InfoEntitiesKt::infoPlayerDeathmatch);
         spawns.put("info_player_coop", InfoEntitiesKt::infoPlayerCoop);
+        EntityRegistry.register("info_null", InfoNull::new);
         /*
          * QUAKED info_player_intermission (1 0 1) (-16 -16 -24) (16 16 32)
          * The deathmatch intermission point will be at one of these Use 'angles'
@@ -327,11 +330,6 @@ public class GameSpawn {
         spawns.put("light", LightKt::light);
         spawns.put("light_mine1", LightKt::lightMine1);
         spawns.put("light_mine2", LightKt::lightMine2);
-        /*
-         * QUAKED info_null (0 0.5 0) (-4 -4 -4) (4 4 4)
-         * Used as a positional target for spotlights, etc.
-         */
-        spawns.put("info_null", (self, game) -> game.freeEntity(self));
         /*
          * QUAKED func_group (0 0 0) ? Used to group brushes together just for
          * editor convenience.
@@ -804,6 +802,10 @@ public class GameSpawn {
 
         if (null == ent.classname) {
             gameExports.gameImports.dprintf("ED_CallSpawn: null classname\n");
+            return;
+        }
+
+        if (EntityRegistry.spawn(ent.classname, ent)) {
             return;
         }
 
