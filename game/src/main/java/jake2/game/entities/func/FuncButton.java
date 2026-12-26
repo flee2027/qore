@@ -63,6 +63,39 @@ public class FuncButton extends BaseEntity {
         game.gameImports.linkentity(edict);
     }
 
+    @Override
+    public void think() {
+
+    }
+
+    @Override
+    public void use(SubgameEntity activator) {
+        edict.activator = activator;
+        fire();
+    }
+
+    @Override
+    public void touch(SubgameEntity other) {
+        if (other.getClient() == null) return;
+        if (other.health <= 0) return;
+
+        edict.activator = other;
+        fire();
+    }
+
+    @Override
+    public void blocked(SubgameEntity other) {
+
+    }
+
+    @Override
+    public void die(SubgameEntity inflictor, SubgameEntity attacker, int damage) {
+        edict.activator = attacker;
+        edict.health = edict.max_health;
+        edict.takedamage = Defines.DAMAGE_NO;
+        fire();
+    }
+
     private static final EntThinkAdapter buttonDone = SuperAdapter.Companion.registerThink("button_done", (self, game) -> {
         MoveInfo moveInfo = (MoveInfo) self.components.get(MoveInfo.class.getName());
         moveInfo.setState(MovementState.BOTTOM);
@@ -101,32 +134,6 @@ public class FuncButton extends BaseEntity {
         }
         return true;
     });
-
-    @Override
-    public void think() {
-
-    }
-
-    @Override
-    public void use(SubgameEntity activator) {
-        edict.activator = activator;
-        fire();
-    }
-
-    @Override
-    public void touch(SubgameEntity other) {
-
-    }
-
-    @Override
-    public void blocked(SubgameEntity other) {
-
-    }
-
-    @Override
-    public void die(SubgameEntity inflictor, SubgameEntity attacker, int damage) {
-
-    }
 
     private void fire(){
         MoveInfo moveInfo = (MoveInfo) edict.components.get(MoveInfo.class.getName());
