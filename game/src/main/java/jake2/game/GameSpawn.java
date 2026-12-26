@@ -805,7 +805,7 @@ public class GameSpawn {
             return;
         }
 
-        if (EntityRegistry.spawn(ent.classname, ent)) {
+        if (EntityRegistry.spawn(ent.classname, ent, gameExports)) {
             return;
         }
 

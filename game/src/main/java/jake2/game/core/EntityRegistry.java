@@ -1,9 +1,11 @@
 package jake2.game.core;
 
+import jake2.game.GameExportsImpl;
 import jake2.game.SubgameEntity;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
 /*
@@ -14,17 +16,17 @@ import java.util.function.Function;
  */
 
 public class EntityRegistry {
-    private static final Map<String, Function<SubgameEntity, BaseEntity>> factories = new HashMap<>();
+    private static final Map<String, BiFunction<SubgameEntity, GameExportsImpl, BaseEntity>> factories = new HashMap<>();
 
-    public static void register(String className, Function<SubgameEntity, BaseEntity> factory){
+    public static void register(String className, BiFunction<SubgameEntity, GameExportsImpl, BaseEntity> factory){
         factories.put(className, factory);
     }
 
-    public static boolean spawn(String className, SubgameEntity edict){
+    public static boolean spawn(String className, SubgameEntity edict, GameExportsImpl game){
         boolean result = false;
-        Function<SubgameEntity, BaseEntity> factory = factories.get(className);
+        BiFunction<SubgameEntity, GameExportsImpl, BaseEntity> factory = factories.get(className);
         if (factory != null) {
-            BaseEntity entity = factory.apply(edict);
+            BaseEntity entity = factory.apply(edict, game);
             entity.spawn();
             result = true;
         }

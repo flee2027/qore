@@ -1,11 +1,12 @@
 package jake2.game.entities.info;
 
+import jake2.game.GameExportsImpl;
 import jake2.game.SubgameEntity;
 import jake2.game.core.BaseEntity;
 
 public class InfoNull extends BaseEntity {
-    public InfoNull(SubgameEntity edict) {
-        super(edict);
+    public InfoNull(SubgameEntity edict, GameExportsImpl game) {
+        super(edict, game);
     }
 
     @Override

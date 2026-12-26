@@ -32,6 +32,8 @@ data class MoveInfo(
     var remaining_distance: Float = 0f,
     private var decel_distance: Float = 0f,
     var endfunc: EntThinkAdapter? = null
+
+
 ) {
     /**
      * plat_CalcAcceleratedMove
@@ -111,5 +113,6 @@ data class MoveInfo(
         }
         // we are at constant velocity (move_speed)
     }
+
 
 }
