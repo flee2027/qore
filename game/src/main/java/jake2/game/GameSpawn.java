@@ -24,6 +24,7 @@ package jake2.game;
 
 import jake2.game.adapters.EntThinkAdapter;
 import jake2.game.character.GameCharacterKt;
+import jake2.game.core.BaseEntity;
 import jake2.game.core.EntityRegistry;
 import jake2.game.entities.func.FuncButton;
 import jake2.game.entities.info.InfoNull;
@@ -274,6 +275,7 @@ public class GameSpawn {
         spawns.put("info_player_deathmatch", InfoEntitiesKt::infoPlayerDeathmatch);
         spawns.put("info_player_coop", InfoEntitiesKt::infoPlayerCoop);
         EntityRegistry.register("info_null", InfoNull::new);
+        BaseEntity.warm(InfoNull.class);
         /*
          * QUAKED info_player_intermission (1 0 1) (-16 -16 -24) (16 16 32)
          * The deathmatch intermission point will be at one of these Use 'angles'
@@ -285,6 +287,7 @@ public class GameSpawn {
         spawns.put("info_player_intermission", (self, game) -> {});
         spawns.put("func_plat", PlatKt::funcPlat);
         EntityRegistry.register("func_button", FuncButton::new);
+        BaseEntity.warm(FuncButton.class);
         spawns.put("func_door", DoorKt::funcDoor);
         spawns.put("func_door_secret", DoorKt::funcDoorSecret);
         spawns.put("func_door_rotating", DoorKt::funcDoorRotating);
