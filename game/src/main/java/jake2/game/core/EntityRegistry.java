@@ -28,6 +28,7 @@ public class EntityRegistry {
         if (factory != null) {
             BaseEntity entity = factory.apply(edict, game);
             entity.spawn();
+            entity.warm(entity.getClass());
             result = true;
         }
         return result;
@@ -36,4 +37,5 @@ public class EntityRegistry {
     public static boolean has(String className){
         return factories.containsKey(className);
     }
+
 }

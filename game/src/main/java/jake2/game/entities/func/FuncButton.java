@@ -42,7 +42,12 @@ public class FuncButton extends BaseEntity {
         edict.s.effects |= Defines.EF_ANIM01;
 
         bind();
-        if (edict.health != 0 || edict.targetname != null) edict.touch = null;
+
+        if (edict.health != 0){
+            edict.max_health = edict.health;
+            edict.takedamage = Defines.DAMAGE_YES;
+        }
+
 
         MoveInfo moveInfo = new MoveInfoBuilder()
                 .soundStart((edict.sounds != 1) ? game.gameImports.soundindex(soundIndex) : 0)

@@ -25,6 +25,7 @@ package jake2.game;
 import jake2.game.adapters.EntThinkAdapter;
 import jake2.game.character.GameCharacterKt;
 import jake2.game.core.EntityRegistry;
+import jake2.game.entities.func.FuncButton;
 import jake2.game.entities.info.InfoNull;
 import jake2.game.func.*;
 import jake2.game.items.GameItem;
@@ -283,7 +284,7 @@ public class GameSpawn {
          */
         spawns.put("info_player_intermission", (self, game) -> {});
         spawns.put("func_plat", PlatKt::funcPlat);
-        spawns.put("func_button", ButtonKt::funcButton);
+        EntityRegistry.register("func_button", FuncButton::new);
         spawns.put("func_door", DoorKt::funcDoor);
         spawns.put("func_door_secret", DoorKt::funcDoorSecret);
         spawns.put("func_door_rotating", DoorKt::funcDoorRotating);
