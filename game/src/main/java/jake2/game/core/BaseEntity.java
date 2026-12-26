@@ -63,7 +63,7 @@ public abstract class BaseEntity {
         edict.think.nextTime = game.level.time + seconds;
     }
 
-    public void warm(Class<? extends BaseEntity> cls) {
+    public static void warm(Class<? extends BaseEntity> cls) {
         adaptersFor(cls);
     }
 

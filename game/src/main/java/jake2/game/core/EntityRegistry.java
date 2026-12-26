@@ -28,7 +28,6 @@ public class EntityRegistry {
         if (factory != null) {
             BaseEntity entity = factory.apply(edict, game);
             entity.spawn();
-            entity.warm(entity.getClass());
             result = true;
         }
         return result;
