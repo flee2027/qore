@@ -1,9 +1,7 @@
 package jake2.game.entities.func;
 
-import jake2.game.GameBase;
-import jake2.game.GameDefines;
-import jake2.game.GameExportsImpl;
-import jake2.game.SubgameEntity;
+import jake2.game.*;
+import jake2.game.adapters.EntThinkAdapter;
 import jake2.game.adapters.SuperAdapter;
 import jake2.game.components.MoveInfo;
 import jake2.game.core.BaseEntity;
@@ -14,20 +12,10 @@ import jake2.qcommon.math.Vector3f;
 import jake2.qcommon.util.Math3D;
 import kotlin.Unit;
 
+import static jake2.game.func.Func_commonKt.startMovement;
+
 public class FuncButton extends BaseEntity {
     private final String soundIndex = "switches/butn2.wav";
-
-    private String target;
-
-    private MoveInfo moveInfo;
-
-    private float wait;
-
-    private static final int BUTTON_DONT_LINK = 1;
-    private static final int BUTTON_TOUCH_ONLY = 2;
-    private static final int BUTTON_DONT_MOVE = 4;
-    private static final int BUTTON_TOGGLE = 32;
-    private static final int BUTTON_START_OPEN = 64;
 
     public FuncButton(SubgameEntity edict, GameExportsImpl game) {
         super(edict, game);
@@ -51,24 +39,13 @@ public class FuncButton extends BaseEntity {
         float dist = absMoveDir[0] * edict.size[0] + absMoveDir[1] * edict.size[1] + absMoveDir[2] * edict.size[2] - edict.st.lip;
         Math3D.VectorMA(edict.pos1, dist, edict.movedir, edict.pos2);
 
-        SuperAdapter.Companion.registerUse("button_use", (self, other, activator, game) -> {
-            this.use(activator);
-            return Unit.INSTANCE;
-        });
+        edict.setBaseEntity(this);
         edict.s.effects |= Defines.EF_ANIM01;
 
         if (edict.health != 0) {
             edict.max_health = edict.health;
-            SuperAdapter.Companion.registerDie("button_killed", (self, inflictor, attacker, damage, point, game) -> {
-                this.die(inflictor, attacker, damage);
-                return Unit.INSTANCE;
-            });
             edict.takedamage = Defines.DAMAGE_YES;
-        } else if (edict.targetname == null)
-            SuperAdapter.Companion.registerTouch("button_touch", (self, other, plane, surf, game) -> {
-                this.touch(other);
-                return Unit.INSTANCE;
-            });
+        }
 
         MoveInfo moveInfo = new MoveInfoBuilder()
                 .soundStart((edict.sounds != 1) ? game.gameImports.soundindex(soundIndex) : 0)
@@ -82,7 +59,10 @@ public class FuncButton extends BaseEntity {
                 .startAngles(new Vector3f(edict.s.angles))
                 .endAngles(new Vector3f(edict.s.angles))
                 .build();
-        addComponent(moveInfo);
+
+        edict.components.put(MoveInfo.class.getName(), moveInfo);
+
+        bind();
 
         game.gameImports.linkentity(edict);
     }
@@ -113,7 +93,48 @@ public class FuncButton extends BaseEntity {
 
     }
 
-    private void fire(){
+    private static final EntThinkAdapter buttonReturn = SuperAdapter.Companion.registerThink("button_return", (self, game) -> {
+        MoveInfo moveInfo = (MoveInfo) self.components.get(MoveInfo.class.getName());
+        moveInfo.setState(MovementState.DOWN);
 
+
+        return true;
+    });
+    private static final EntThinkAdapter buttonWait = SuperAdapter.Companion.registerThink("button_wait", (self, game) -> {
+        MoveInfo moveInfo = (MoveInfo) self.components.get(MoveInfo.class.getName());
+        moveInfo.setState(MovementState.TOP);
+
+        self.s.effects &= ~Defines.EF_ANIM01;
+        self.s.effects |= Defines.EF_ANIM23;
+
+        GameUtil.G_UseTargets(self, self.activator, game);
+        self.s.frame = 1;
+
+        if (moveInfo.getWait() >= 0){
+            self.think.nextTime = game.level.time + moveInfo.getWait();
+            self.think.action = buttonReturn;
+
+        }
+        return true;
+    });
+
+
+    private void fire(){
+        MoveInfo moveInfo = (MoveInfo) edict.components.get(MoveInfo.class.getName());
+        if (moveInfo.getState() == MovementState.UP || moveInfo.getState() == MovementState.TOP) return;
+
+        moveInfo.setState(MovementState.UP);
+
+        if (moveInfo.getSound_start() != 0 && ((edict.flags & GameDefines.FL_TEAMSLAVE) == 0)){
+            game.gameImports.sound(
+                    edict,
+                    Defines.CHAN_NO_PHS_ADD + Defines.CHAN_VOICE,
+                    moveInfo.getSound_start(),
+                    1f,
+                    (float) Defines.ATTN_STATIC,
+                    0f
+            );
+        }
+        startMovement(edict, moveInfo.getEnd_origin(), buttonWait, game);
     }
 }

@@ -5,6 +5,7 @@ import jake2.game.character.BehaviorTree;
 import jake2.game.character.BehaviorTreeKt;
 import jake2.game.character.GameCharacter;
 import jake2.game.components.ThinkComponent;
+import jake2.game.core.BaseEntity;
 import jake2.game.items.GameItem;
 import jake2.game.items.GameItems;
 import jake2.game.monsters.monsterinfo_t;
@@ -39,6 +40,7 @@ public class SubgameEntity extends edict_t {
     public SubgameEntity movetarget = null;
     public SubgameEntity target_ent = null;
     private SubgameEntity owner;
+    private BaseEntity baseEntity;
 
     /** can go in client only. */
     public SubgameEntity mynoise = null;
@@ -723,6 +725,14 @@ public class SubgameEntity extends edict_t {
 
     public void setOwner(SubgameEntity owner) {
         this.owner = owner;
+    }
+
+    public BaseEntity getBaseEntity() {
+        return baseEntity;
+    }
+
+    public void setBaseEntity(BaseEntity baseEntity) {
+        this.baseEntity = baseEntity;
     }
 
     @Override
