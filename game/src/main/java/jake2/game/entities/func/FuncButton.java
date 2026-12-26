@@ -10,7 +10,6 @@ import jake2.game.func.MovementState;
 import jake2.qcommon.Defines;
 import jake2.qcommon.math.Vector3f;
 import jake2.qcommon.util.Math3D;
-import kotlin.Unit;
 
 import static jake2.game.func.Func_commonKt.startMovement;
 
@@ -42,10 +41,8 @@ public class FuncButton extends BaseEntity {
         edict.setBaseEntity(this);
         edict.s.effects |= Defines.EF_ANIM01;
 
-        if (edict.health != 0) {
-            edict.max_health = edict.health;
-            edict.takedamage = Defines.DAMAGE_YES;
-        }
+        bind();
+        if (edict.health != 0 || edict.targetname != null) edict.touch = null;
 
         MoveInfo moveInfo = new MoveInfoBuilder()
                 .soundStart((edict.sounds != 1) ? game.gameImports.soundindex(soundIndex) : 0)
@@ -62,10 +59,48 @@ public class FuncButton extends BaseEntity {
 
         edict.components.put(MoveInfo.class.getName(), moveInfo);
 
-        bind();
 
         game.gameImports.linkentity(edict);
     }
+
+    private static final EntThinkAdapter buttonDone = SuperAdapter.Companion.registerThink("button_done", (self, game) -> {
+        MoveInfo moveInfo = (MoveInfo) self.components.get(MoveInfo.class.getName());
+        moveInfo.setState(MovementState.BOTTOM);
+
+        self.s.effects &= ~Defines.EF_ANIM23;
+        self.s.effects |= Defines.EF_ANIM01;
+
+        return true;
+    });
+    private static final EntThinkAdapter buttonReturn = SuperAdapter.Companion.registerThink("button_return", (self, game) -> {
+        MoveInfo moveInfo = (MoveInfo) self.components.get(MoveInfo.class.getName());
+        moveInfo.setState(MovementState.DOWN);
+
+        startMovement(self, moveInfo.getStart_origin(), buttonDone, game);
+
+        self.s.frame = 0;
+        if (self.health != 0){
+            self.takedamage = Defines.DAMAGE_YES;
+        }
+        return true;
+    });
+    private static final EntThinkAdapter buttonWait = SuperAdapter.Companion.registerThink("button_wait", (self, game) -> {
+        MoveInfo moveInfo = (MoveInfo) self.components.get(MoveInfo.class.getName());
+        moveInfo.setState(MovementState.TOP);
+
+        self.s.effects &= ~Defines.EF_ANIM01;
+        self.s.effects |= Defines.EF_ANIM23;
+
+        GameUtil.G_UseTargets(self, self.activator, game);
+        self.s.frame = 1;
+
+        if (moveInfo.getWait() >= 0){
+            self.think.nextTime = game.level.time + moveInfo.getWait();
+            self.think.action = buttonReturn;
+
+        }
+        return true;
+    });
 
     @Override
     public void think() {
@@ -92,32 +127,6 @@ public class FuncButton extends BaseEntity {
     public void die(SubgameEntity inflictor, SubgameEntity attacker, int damage) {
 
     }
-
-    private static final EntThinkAdapter buttonReturn = SuperAdapter.Companion.registerThink("button_return", (self, game) -> {
-        MoveInfo moveInfo = (MoveInfo) self.components.get(MoveInfo.class.getName());
-        moveInfo.setState(MovementState.DOWN);
-
-
-        return true;
-    });
-    private static final EntThinkAdapter buttonWait = SuperAdapter.Companion.registerThink("button_wait", (self, game) -> {
-        MoveInfo moveInfo = (MoveInfo) self.components.get(MoveInfo.class.getName());
-        moveInfo.setState(MovementState.TOP);
-
-        self.s.effects &= ~Defines.EF_ANIM01;
-        self.s.effects |= Defines.EF_ANIM23;
-
-        GameUtil.G_UseTargets(self, self.activator, game);
-        self.s.frame = 1;
-
-        if (moveInfo.getWait() >= 0){
-            self.think.nextTime = game.level.time + moveInfo.getWait();
-            self.think.action = buttonReturn;
-
-        }
-        return true;
-    });
-
 
     private void fire(){
         MoveInfo moveInfo = (MoveInfo) edict.components.get(MoveInfo.class.getName());
