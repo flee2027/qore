@@ -6,7 +6,6 @@ import jake2.game.SubgameEntity;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiFunction;
-import java.util.function.Function;
 
 /*
  *
@@ -35,6 +34,19 @@ public class EntityRegistry {
 
     public static boolean has(String className){
         return factories.containsKey(className);
+    }
+
+    /**
+     * Rebuild the logic wrapper for an edict restored from a save file, without a full spawn.
+     */
+    public static boolean restore(String className, SubgameEntity edict, GameExportsImpl game){
+        BiFunction<SubgameEntity, GameExportsImpl, BaseEntity> factory = factories.get(className);
+        if (factory != null) {
+            BaseEntity entity = factory.apply(edict, game);
+            entity.restore();
+            return true;
+        }
+        return false;
     }
 
 }

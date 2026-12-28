@@ -38,7 +38,6 @@ public class FuncButton extends BaseEntity {
         float dist = absMoveDir[0] * edict.size[0] + absMoveDir[1] * edict.size[1] + absMoveDir[2] * edict.size[2] - edict.st.lip;
         Math3D.VectorMA(edict.pos1, dist, edict.movedir, edict.pos2);
 
-        edict.setBaseEntity(this);
         edict.s.effects |= Defines.EF_ANIM01;
 
         bind();
@@ -49,7 +48,22 @@ public class FuncButton extends BaseEntity {
         }
 
 
-        MoveInfo moveInfo = new MoveInfoBuilder()
+        edict.components.put(MoveInfo.class.getName(), buildMoveInfo());
+
+        game.gameImports.linkentity(edict);
+    }
+
+    @Override
+    public void restore() {
+        super.restore();
+        // edict.components is not serialized; rebuild MoveInfo from saved edict fields
+        // (pos1/pos2/movedir are serialized). Mid-move state resets to BOTTOM; full
+        // state serialization is Entity System v2.
+        edict.components.put(MoveInfo.class.getName(), buildMoveInfo());
+    }
+
+    private MoveInfo buildMoveInfo() {
+        return new MoveInfoBuilder()
                 .soundStart((edict.sounds != 1) ? game.gameImports.soundindex(soundIndex) : 0)
                 .state(MovementState.BOTTOM)
                 .speed(edict.speed)
@@ -61,11 +75,6 @@ public class FuncButton extends BaseEntity {
                 .startAngles(new Vector3f(edict.s.angles))
                 .endAngles(new Vector3f(edict.s.angles))
                 .build();
-
-        edict.components.put(MoveInfo.class.getName(), moveInfo);
-
-
-        game.gameImports.linkentity(edict);
     }
 
     @Override

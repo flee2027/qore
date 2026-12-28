@@ -27,6 +27,7 @@ import jake2.game.character.GameCharacterKt;
 import jake2.game.core.BaseEntity;
 import jake2.game.core.EntityRegistry;
 import jake2.game.entities.func.FuncButton;
+import jake2.game.entities.func.TriggerMultiple;
 import jake2.game.entities.info.InfoNull;
 import jake2.game.func.*;
 import jake2.game.items.GameItem;
@@ -288,6 +289,8 @@ public class GameSpawn {
         spawns.put("func_plat", PlatKt::funcPlat);
         EntityRegistry.register("func_button", FuncButton::new);
         BaseEntity.warm(FuncButton.class);
+        EntityRegistry.register("trigger_multiple", TriggerMultiple::new);
+        BaseEntity.warm(TriggerMultiple.class);
         spawns.put("func_door", DoorKt::funcDoor);
         spawns.put("func_door_secret", DoorKt::funcDoorSecret);
         spawns.put("func_door_rotating", DoorKt::funcDoorRotating);
@@ -304,7 +307,8 @@ public class GameSpawn {
         spawns.put("func_killbox", KillboxKt::funcKillbox);
         spawns.put("trigger_always", TriggersKt::triggerAlways);
         spawns.put("trigger_once", TriggersKt::triggerOnce);
-        spawns.put("trigger_multiple", TriggersKt::triggerMultiple);
+        // trigger_multiple migrated to TriggerMultiple (EntityRegistry); trigger_once still
+        // delegates to the Kotlin triggerMultiple, so that function stays until wave 3.
         spawns.put("trigger_relay", TriggersKt::triggerRelay);
         spawns.put("trigger_push", TriggersKt::triggerPush);
         spawns.put("trigger_hurt", TriggersKt::triggerHurt);

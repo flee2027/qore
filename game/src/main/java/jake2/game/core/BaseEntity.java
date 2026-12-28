@@ -12,15 +12,12 @@ import jake2.game.SubgameEntity;
 import jake2.game.adapters.*;
 import kotlin.Unit;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public abstract class BaseEntity {
     protected SubgameEntity edict;
     protected GameExportsImpl game;
-    protected List<Object> components = new ArrayList<>();
     private static final Map<Class<?>, Adapters> CACHE = new HashMap<>();
 
     private static class Adapters {
@@ -63,6 +60,16 @@ public abstract class BaseEntity {
         edict.think.nextTime = game.level.time + seconds;
     }
 
+    /**
+     * Re-attach a freshly constructed wrapper to an edict restored from a save file.
+     * Adapters were already resolved by SuperAdapter.readAdapter; bind() re-links the
+     * baseEntity reference (not serialized) and is idempotent. Subclasses override to
+     * rebuild transient components (the edict.components map is not serialized either).
+     */
+    public void restore() {
+        bind();
+    }
+
     public static void warm(Class<? extends BaseEntity> cls) {
         adaptersFor(cls);
     }
@@ -74,10 +81,6 @@ public abstract class BaseEntity {
 
     public SubgameEntity getEdict() {
         return edict;
-    }
-
-    public void addComponent(Object component){
-        components.add(component);
     }
 
     public abstract void spawn();

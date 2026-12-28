@@ -1,5 +1,6 @@
 package jake2.game;
 
+import jake2.game.core.EntityRegistry;
 import jake2.game.items.GameItem;
 import jake2.game.items.GameItems;
 import jake2.game.monsters.M_Player;
@@ -1681,6 +1682,10 @@ public class GameExportsImpl implements GameExports {
 
                 if (!ent.inuse)
                     continue;
+
+                // rebuild logic wrappers for entities on the new BaseEntity system
+                // (no-op for classnames not in the registry)
+                EntityRegistry.restore(ent.classname, ent, this);
 
                 // fire any cross-level triggers
                 if ("target_crosslevel_target".equals(ent.classname))
